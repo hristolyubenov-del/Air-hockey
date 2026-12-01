@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebXR Въздушен Хокей — Meta Quest 3</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="badge">WebXR Lab</span>
+        <h1>Въздушен Хокей (Meta Quest 3)</h1>
+      </div>
+
+      <div class="scoreboard" aria-live="polite">
+        <div class="score-side player">
+          <span class="label">ТИ</span>
+          <span id="score-player" class="value">0</span>
+        </div>
+        <div class="score-divider">:</div>
+        <div class="score-side ai">
+          <span class="label">AI</span>
+          <span id="score-ai" class="value">0</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <label class="select-wrap" title="Трудност на AI">
+          <span>Трудност:</span>
+          <select id="difficulty-select">
+            <option value="easy">Лесна</option>
+            <option value="medium" selected>Средна</option>
+            <option value="hard">Трудна</option>
+          </select>
+        </label>
+        <button id="btn-reset" class="btn btn-secondary" type="button">Нова игра</button>
+        <button id="btn-info" class="btn btn-ghost" type="button">WebXR инфо</button>
+      </div>
+    </header>
+
+    <aside id="xr-panel" class="xr-panel">
+      <div class="panel-header">
+        <h2>WebXR Възможности</h2>
+        <span id="xr-mode-label" class="pill">Десктоп режим</span>
+      </div>
+
+      <ul class="capability-list">
+        <li>
+          <span>WebXR API (<code>navigator.xr</code>)</span>
+          <strong id="cap-xr" class="status pending">Проверка...</strong>
+        </li>
+        <li>
+          <span>VR режим (<code>immersive-vr</code>)</span>
+          <strong id="cap-vr" class="status pending">Проверка...</strong>
+        </li>
+        <li>
+          <span>Mixed Reality / Passthrough (<code>immersive-ar</code>)</span>
+          <strong id="cap-ar" class="status pending">Проверка...</strong>
+        </li>
+        <li>
+          <span>Контролери / Проследяване на ръце</span>
+          <strong id="cap-input" class="status info">Мишка / Докосване</strong>
+        </li>
+      </ul>
+
+      <div class="xr-actions">
+        <button id="btn-enter-vr" class="btn btn-primary" type="button" disabled>
+          Влез във VR (Quest 3)
+        </button>
+        <button id="btn-enter-ar" class="btn btn-accent" type="button" disabled>
+          Влез в Mixed Reality (Passthrough)
+        </button>
+      </div>
+
+      <p id="xr-hint" class="hint">
+        На компютър: движи синята шайба-чукало с мишката или пръст. В Meta Quest 3: използвай Touch Plus контролер (с вибрация при удар) или гола ръка (Hand Tracking).
+      </p>
+    </aside>
+
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+    <dialog id="info-dialog" class="info-dialog">
+      <div class="dialog-content">
+        <h3>Какво демонстрира това WebXR приложение?</h3>
+        <ul>
+          <li><strong>Three.js + WebXR Device API:</strong> стандартен уеб интерфейс без инсталация на APK — отваря се директно в Meta Quest Browser.</li>
+          <li><strong>VR &amp; Mixed Reality (Passthrough):</strong> поддържа както <code>immersive-vr</code> (виртуална зала), така и <code>immersive-ar</code> (прозрачен фон, масата стои в реалната стая на Quest 3).</li>
+          <li><strong>Контролери и Hand Tracking:</strong> автоматично разпознава Touch Plus контролери и стави на ръцете (<code>hand-tracking</code>) чрез WebXR Input Sources.</li>
+          <li><strong>Хаптична обратна връзка:</strong> пулс на вибрация в контролера при удар с шайбата.</li>
+          <li><strong>Синтезиран звук (Web Audio API):</strong> звукови ефекти в реално време без външни аудио файлове.</li>
+        </ul>
+        <p class="note">
+          <strong>Важно за Meta Quest 3:</strong> браузърът изисква <strong>HTTPS</strong> връзка (освен <code>localhost</code>), за да активира WebXR. За онлайн тестване качете папката на GitHub Pages, Netlify или използвайте HTTPS тунел.
+        </p>
+        <button id="btn-close-info" class="btn btn-primary" type="button">Затвори</button>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
